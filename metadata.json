@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Id": "coffee.torpor.moonphase",
+        "Name": "Moon Phase",
+        "Description": "Shows the current phase of the moon",
+        "Icon": "weather-clear-night",
+        "Version": "0.1",
+        "Authors": [{ "Name": "Trevor" }]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "KPackageStructure": "Plasma/Applet"
+}

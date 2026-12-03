@@ -1,0 +1,22 @@
+# Packaged widget (e.g. from `zip -r moonphase.plasmoid ...` or a KDE Store build)
+*.plasmoid
+
+# Qt / QML compiler caches
+*.qmlc
+*.jsc
+.qmlcache/
+
+# Node (if tools/ ever grows dependencies)
+node_modules/
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+*~
+
+# KDE Dolphin folder view settings
+.directory
+
+# Local QML language server config (machine-specific import paths)
+.qmlls.ini
