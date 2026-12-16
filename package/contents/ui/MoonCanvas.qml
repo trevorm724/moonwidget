@@ -5,13 +5,13 @@ import "../code/render.mjs" as Render
 Canvas {
     id: canvas
 
-    // Phase angle from moon.js: 0 = new, 90 = first quarter, 180 = full, 270 = last quarter
+    // Phase angle from moon.mjs: 0 = new, 90 = first quarter, 180 = full, 270 = last quarter
     property real angle: 0
 
     // Moon diameter in moon pixels
     property int resolution: 128
 
-    // Color of "on" pixels. Off pixels aren't on, so the desktop shows through.
+    // Color of "on" pixels. Off pixels aren't drawn, so the desktop shows through.
     property color onColor: "#e8e6dc"
 
     onAngleChanged: requestPaint()

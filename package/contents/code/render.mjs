@@ -41,7 +41,6 @@ function shade(mu0, mu) {
 }
 
 // Returns n*n values, row-major. -1 = outside disc
-// dither > 0: 0/1 per pixel. dither = 0: linear brightness 0-1
 export function renderMoon(n, angle) {
   const out = new Int8Array(n * n);
 

@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 // Usage: node tools/bake-albedo.mjs <src.gray> <width> <height> <out>
-//   e.g. node tools/bake-albedo.mjs assets-src/albedo_512x256.gray 512 256 contents/code/albedo.data.mjs
+//   e.g. node tools/bake-albedo.mjs assets-src/albedo_512x256.gray 512 256 package/contents/code/albedo.data.mjs
 // The output is an ES module, usable by both the widget (QML imports .mjs) and the sandbox (.ts).
 const [, , src, w, h, out] = process.argv;
 if (!src || !w || !h || !out) {
