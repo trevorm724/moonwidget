@@ -1,14 +1,11 @@
-import { ALBEDO, blurAlbedo, sampleAlbedo } from "./albedo.mjs";
+import { ALBEDO, sampleAlbedo } from "./albedo.mjs";
 
 
 const EARTHSHINE = 0.02;  // night-side brightness floor
 const WHITE = 0.5;        // albedo that maps to full brightness
 const FLOOR = 0.1;        // output brightness of the darkest maria
 const GAMMA = 1;          // applied after the WHITE/FLOOR; >1 darkens the maria
-const BLUR_RADIUS = 2;    // albedo map blur, in map pixels
 const DITHER = 8;         // Bayer matrix size
-
-const MAP = blurAlbedo(ALBEDO, BLUR_RADIUS);
 
 // Bayer matrix of size 'size' (power of 2), as thresholds in (0, 1), row-major
 function bayer(size) {
@@ -62,7 +59,7 @@ export function renderMoon(n, angle) {
 
       const lat = Math.asin(Math.max(-1, Math.min(1, y)));
       const lon = Math.atan2(x, z);
-      let albedo = sampleAlbedo(MAP, lat, lon);
+      let albedo = sampleAlbedo(ALBEDO, lat, lon);
       albedo = FLOOR + (1 - FLOOR) * Math.min(1, albedo / WHITE);
       albedo = Math.pow(albedo, GAMMA);
 
