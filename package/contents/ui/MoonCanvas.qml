@@ -14,6 +14,9 @@ Canvas {
     // Color of "on" pixels. Off pixels aren't drawn, so the desktop shows through.
     property color onColor: "#e8e6dc"
 
+    property bool southern: false
+    onSouthernChanged: requestPaint()
+
     onAngleChanged: requestPaint()
     onResolutionChanged: requestPaint()
     onOnColorChanged: requestPaint()
@@ -42,11 +45,14 @@ Canvas {
 
         ctx.fillStyle = onColor;
 
+        const last = n * n - 1;
+
         // Draw each row as runs of consecutive "on" pixels: one fillRect per run
         for (let j = 0; j < n; j++) {
             let runStart = -1;
             for (let i = 0; i <= n; i++) {
-                const on = i < n && values[j * n + i] === 1;
+                const k = j * n + i;
+                const on = i < n && values[southern ? last - k : k] === 1;
                 if (on && runStart < 0) {
                     runStart = i;
                 } else if (!on && runStart >= 0) {
@@ -57,5 +63,4 @@ Canvas {
             }
         }
     }
-
 }
